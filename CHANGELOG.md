@@ -38,6 +38,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Development needs Composer 2.11 or newer (`require-dev`), and DDEV 1.25.6 or newer, which installs it. Older
   Composer versions refuse `composer install`. Production runs `composer install --no-dev`, which skips this check.
 - The CI and security workflows call `scify/.github` v0.4.0 by commit SHA.
+- Node.js 22 is no longer supported (`engines` in `package.json` and `e2e/package.json`): it ships npm 10, below the
+  required npm 11.19.1.
 
 ### Removed
 
