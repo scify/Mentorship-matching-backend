@@ -26,9 +26,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - DEPLOYMENT.md and AGENTS.md name the pages that embed the public registration forms
   (job-pairs.gr/mentor/ and /mentee/); the 1.0.0 `public/js/iframe.js` is not needed.
 - `AGENTS.md` with the guidance for AI coding agents; `CLAUDE.md` imports it.
+- Composer waits 7 days before it installs a new package release (`config.policy.cooldown` in `composer.json`), and
+  `composer audit` fails on abandoned packages. `minimum-stability` is `stable`.
 - DEPLOYMENT.md: the production notes for the move from 1.0.0 to 2.0.0 (the CVs, the old build output, cron,
   `.env`, rollback).
 - `e2e/README.md`: turn the debug bar off for the browser tests; with it on, the empty sessions export fails.
+
+### Changed
+
+- Development needs Composer 2.11 or newer (`require-dev`), and DDEV 1.25.6 or newer, which installs it. Older
+  Composer versions refuse `composer install`. Production runs `composer install --no-dev`, which skips this check.
 
 ### Removed
 
