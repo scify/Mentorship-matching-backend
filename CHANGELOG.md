@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 
+- Updated `laravel/framework` (13.46.0) and `laravel/pint` (1.32.3) to versions with security fixes.
 - symfony/mime 8.1.7 -> 8.1.10 (CVE-2026-45070, mail header injection through MIME parameter names).
 - The demo chat of the admin theme (`layout.js`) inserts the typed message as text, not as HTML. No page shows that
   chat today (code scanning alert #25).
