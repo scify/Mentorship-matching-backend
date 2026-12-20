@@ -4,6 +4,7 @@ use App\Providers\AppServiceProvider;
 use App\Providers\ComposerServiceProvider;
 use App\Providers\EventServiceProvider;
 use App\Providers\RouteServiceProvider;
+use App\Utils\DeployedCommit;
 use Illuminate\Auth\AuthServiceProvider;
 use Illuminate\Auth\Passwords\PasswordResetServiceProvider;
 use Illuminate\Broadcasting\BroadcastServiceProvider;
@@ -82,6 +83,8 @@ return [
 
     // The version is defined only in package.json (see "Releasing" in README.md).
     'version' => json_decode(file_get_contents(base_path('package.json')), true, flags: JSON_THROW_ON_ERROR)['version'],
+    // The deployed commit: REVISION (if a deploy writes it) or .git/HEAD; null when neither exists.
+    'commit' => DeployedCommit::short(base_path()),
 
     /*
     |--------------------------------------------------------------------------

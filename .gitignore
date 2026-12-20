@@ -20,3 +20,6 @@ public/.well-known/
 *.bak
 .phpunit.result.cache
 /coverage
+
+# Written by a deploy that copies no .git (see config/app.php)
+/REVISION

@@ -21,7 +21,7 @@
                       style="display: none;">{{ csrf_field() }} </form>
             </li>
         </ul>
-        <p class="app-version">version {{ config('app.version') }}</p>
+        <p class="app-version">version {{ config('app.version') }}@if (config('app.commit')) ({{ config('app.commit') }})@endif</p>
     </div>
     @include('common.sidebar-search')
     @include('common.sidebar-user-notifications')
