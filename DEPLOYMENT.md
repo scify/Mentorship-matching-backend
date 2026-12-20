@@ -42,7 +42,7 @@ builds on a CI runner).
   `pcntl`: the queue worker uses it for job timeouts and for a clean stop when Supervisor stops it.
 - Composer 2.
 - MySQL. Local development and CI use MariaDB 11.8, which is compatible for everything this app does.
-- For the build: Node.js `^22.23.4`, `^24.22.1` or `^26.12.1`, and npm `>=11.19.1` (`package.json` `engines`).
+- For the build: Node.js `^24.22.1` or `^26.12.1`, and npm `>=11.19.1` (`package.json` `engines`).
   `.npmrc` sets `engine-strict`, so `npm ci` refuses older versions. `.nvmrc` pins 24.22.1.
 - Supervisor.
 - HTTPS. The session cookie is marked secure (see `SESSION_SECURE_COOKIE`).
@@ -323,7 +323,7 @@ PHP to 8.4; `master` from before 2026-09-22 (PR #122) also moves the asset build
 
 1. Back up the database and `storage/app/`.
 2. Check the runtimes against [Requirements](#requirements): PHP 8.4 with `pcntl` for the CLI, and on the build
-   machine Node.js `^22.23.4`, `^24.22.1` or `^26.12.1` with npm `>=11.19.1`. Set the upload limits from
+   machine Node.js `^24.22.1` or `^26.12.1` with npm `>=11.19.1`. Set the upload limits from
    [Web server](#web-server).
 3. Set up Supervisor ([Supervisor](#supervisor-queue-worker-and-scheduler)) and set `QUEUE_CONNECTION=database`.
    The scheduler no longer starts a queue worker, so without Supervisor the mails wait in the `jobs` table.
