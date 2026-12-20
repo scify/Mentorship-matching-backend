@@ -18,22 +18,29 @@ permissions:
 
 jobs:
   security:
-    uses: scify/.github/.github/workflows/security.yml@v0.1
-    # with:
+    uses: scify/.github/.github/workflows/security.yml@13d84f2e990ebc04ba1aa1d2766643f4594054aa # v0.4.0
+    with:
+      # Reviewed. coverage: runs the tests with Xdebug, then restores the Xdebug state.
+      # sync-node-version.sh (post-start hook, in the container): sets nodejs_version from .nvmrc.
+      allowed-dev-scripts: |
+        .ddev/commands/host/coverage
+        .ddev/scripts/sync-node-version.sh
     #   working-directory: .                          # e.g. frontend (the folder with package.json)
     #   php-version: '8.4'                            # e.g. '8.3' (runs composer audit)
-    #   composer-abandoned: report                    # e.g. fail, ignore
     #   npm-audit-level: high                         # e.g. moderate, critical
     #   npm-audit-omit-dev: false                     # true: audit only production dependencies
     #   node-version-file: ''                         # e.g. .nvmrc (default: the .nvmrc in working-directory)
     #   npm-min-release-age: '7'                      # e.g. '14' (days, 7 or more)
     #   gitleaks-full-history: false                  # true: pull requests scan the full history too
     #   strict-dev-configs: false                     # true: fail on suspicious commands in dev tool configs
-    #   allowed-dev-scripts: ''                       # e.g. .claude/hooks/*.sh (one glob per line)
 
   # e2e/ has its own package.json and package-lock.json (Playwright).
   security-e2e:
-    uses: scify/.github/.github/workflows/security.yml@v0.1
+    uses: scify/.github/.github/workflows/security.yml@13d84f2e990ebc04ba1aa1d2766643f4594054aa # v0.4.0
     with:
       working-directory: e2e
       node-version-file: .nvmrc  # e2e/ has no .nvmrc; the root one pins Node for the repository
+      # The dev tool config scan runs from the repository root in this job too.
+      allowed-dev-scripts: |
+        .ddev/commands/host/coverage
+        .ddev/scripts/sync-node-version.sh
