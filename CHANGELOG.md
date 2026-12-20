@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `AGENTS.md` with the guidance for AI coding agents; `CLAUDE.md` imports it.
 - Composer waits 7 days before it installs a new package release (`config.policy.cooldown` in `composer.json`), and
   `composer audit` fails on abandoned packages. `minimum-stability` is `stable`.
+- Dependabot opens version updates for the GitHub Actions pins in one grouped PR, after a 7-day cooldown.
 - DEPLOYMENT.md: the production notes for the move from 1.0.0 to 2.0.0 (the CVs, the old build output, cron,
   `.env`, rollback).
 - `e2e/README.md`: turn the debug bar off for the browser tests; with it on, the empty sessions export fails.
