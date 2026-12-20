@@ -16,11 +16,22 @@ class AppVersionTest extends TestCase {
         $this->assertSame($this->packageVersion(), config('app.version'));
     }
 
-    public function test_the_staff_sidebar_shows_the_app_version() {
+    public function test_the_staff_sidebar_shows_the_app_version_and_the_deployed_commit() {
+        config(['app.commit' => 'abc1234']);
+
         $this->actingAs($this->makeBackofficeUser(2, 'Matcher'))
             ->get('/')
             ->assertOk()
-            ->assertSee('version ' . $this->packageVersion());
+            ->assertSee('version ' . $this->packageVersion() . ' (abc1234)</p>', false);
+    }
+
+    public function test_the_staff_sidebar_shows_no_commit_when_it_is_unknown() {
+        config(['app.commit' => null]);
+
+        $this->actingAs($this->makeBackofficeUser(2, 'Matcher'))
+            ->get('/')
+            ->assertOk()
+            ->assertSee('version ' . $this->packageVersion() . '</p>', false);
     }
 
     public function test_the_login_page_does_not_show_the_app_version() {

@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The staff sidebar shows the short hash of the deployed commit next to the version, for example
+  `version 2.0.0 (abc1234)`. The app reads it from `.git`, or from a `REVISION` file when a deploy writes one.
 - `QUEUE_SCHEDULED_WORKER=true` makes the scheduler start a short-lived queue worker every two minutes
   (`queue:work --stop-when-empty --tries=3 --max-time=60`, lock expiry five minutes), for hosts with cron but no
   Supervisor. The 1.0.0 scheduler ran its worker with the default 24-hour lock and one try: when the host killed
